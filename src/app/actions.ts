@@ -8,7 +8,7 @@ import type { Message } from '@/components/chat-message';
 // A simple heuristic to decide which AI flow to use.
 const isFactQuestion = (input: string): boolean => {
   const lowercasedInput = input.toLowerCase();
-  const factKeywords = ['fact about', 'what is', 'tell me about', 'who is', 'where is'];
+  const factKeywords = ['fakta tentang', 'apa itu', 'ceritakan tentang', 'siapa', 'di mana'];
   return factKeywords.some(keyword => lowercasedInput.includes(keyword));
 };
 
@@ -32,7 +32,7 @@ export async function getAiResponse(
   } catch (error) {
     console.error('Error getting AI response:', error);
     return {
-      content: "I'm sorry, I encountered an error while processing your request. Please try again.",
+      content: "Maaf, saya mengalami kesalahan saat memproses permintaan Anda. Silakan coba lagi.",
     };
   }
 }

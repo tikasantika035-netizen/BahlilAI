@@ -11,10 +11,10 @@ import { cn } from '@/lib/utils';
 import { Logo } from './icons';
 
 const exampleQueries = [
-  'What are the latest developments in Indonesian politics?',
-  'Tell me a fact about Borobudur temple.',
-  'Summarize the news on Indonesia\'s new capital city.',
-  'What is Rendang?',
+  'Apa perkembangan terbaru dalam politik Indonesia?',
+  'Ceritakan fakta tentang Candi Borobudur.',
+  'Rangkum berita tentang ibu kota baru Indonesia.',
+  'Apa itu Rendang?',
 ];
 
 export function ChatInterface() {
@@ -27,7 +27,7 @@ export function ChatInterface() {
     setMessages([
       {
         role: 'assistant',
-        content: "Halo! I'm Bahlih AI. How can I help you learn about Indonesia today?",
+        content: "Halo! Saya Bahlih AI. Apa yang bisa saya bantu untuk Anda pelajari tentang Indonesia hari ini?",
       },
     ]);
   }, []);
@@ -87,7 +87,7 @@ export function ChatInterface() {
             <div className="mb-4">
               <div className="flex items-center gap-2 mb-3 text-sm font-medium text-muted-foreground">
                 <Sparkles className="w-4 h-4 text-accent" />
-                <span>Or try one of these</span>
+                <span>Atau coba salah satu dari ini</span>
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {exampleQueries.map((query) => (
@@ -107,7 +107,7 @@ export function ChatInterface() {
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <Input
             type="text"
-            placeholder="Ask about Indonesian news, culture, history..."
+            placeholder="Tanya tentang berita, budaya, sejarah Indonesia..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={isLoading}

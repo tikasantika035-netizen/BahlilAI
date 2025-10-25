@@ -12,12 +12,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeIndonesianNewsInputSchema = z.object({
-  topic: z.string().describe('The topic to summarize Indonesian news about.'),
+  topic: z.string().describe('Topik untuk merangkum berita Indonesia.'),
 });
 export type SummarizeIndonesianNewsInput = z.infer<typeof SummarizeIndonesianNewsInputSchema>;
 
 const SummarizeIndonesianNewsOutputSchema = z.object({
-  summary: z.string().describe('A summary of recent Indonesian news on the topic.'),
+  summary: z.string().describe('Rangkuman berita terkini Indonesia mengenai topik tersebut.'),
 });
 export type SummarizeIndonesianNewsOutput = z.infer<typeof SummarizeIndonesianNewsOutputSchema>;
 
@@ -29,7 +29,7 @@ const prompt = ai.definePrompt({
   name: 'summarizeIndonesianNewsPrompt',
   input: {schema: SummarizeIndonesianNewsInputSchema},
   output: {schema: SummarizeIndonesianNewsOutputSchema},
-  prompt: `You are a news summarization expert specializing in Indonesian current events.  Summarize the recent Indonesian news about the following topic: {{{topic}}}`,
+  prompt: `Anda adalah seorang ahli peringkasan berita yang berspesialisasi dalam peristiwa terkini di Indonesia. Rangkum berita terbaru dari Indonesia tentang topik berikut: {{{topic}}}`,
 });
 
 const summarizeIndonesianNewsFlow = ai.defineFlow(
