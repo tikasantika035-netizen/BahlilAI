@@ -4,11 +4,9 @@ import { getAiResponse } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { ArrowUp, Loader2, Sparkles } from 'lucide-react';
+import { ArrowUp, Loader2, Sparkles, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ChatMessage, type Message } from './chat-message';
-import { cn } from '@/lib/utils';
-import { Logo } from './icons';
 
 const exampleQueries = [
   'Apa perkembangan terbaru dalam politik Indonesia?',
@@ -23,14 +21,35 @@ export function ChatInterface() {
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
+  const initialMessage: Message = {
+    role: 'assistant',
+    content: "Halo! Saya Bahlih AI. Apa yang bisa saya bantu untuk Anda pelajari tentang Indonesia hari ini?",
+  };
+
   useEffect(() => {
-    setMessages([
-      {
-        role: 'assistant',
-        content: "Halo! Saya Bahlih AI. Apa yang bisa saya bantu untuk Anda pelajari tentang Indonesia hari ini?",
-      },
-    ]);
+    try {
+      const storedMessages = localStorage.getItem('chatHistory');
+      if (storedMessages) {
+        setMessages(JSON.parse(storedMessages));
+      } else {
+        setMessages([initialMessage]);
+      }
+    } catch (error) {
+      console.error("Gagal memuat riwayat obrolan:", error);
+      setMessages([initialMessage]);
+    }
   }, []);
+
+  useEffect(() => {
+    // Hindari menyimpan pesan awal jika tidak ada interaksi
+    if (messages.length > 1) {
+      try {
+        localStorage.setItem('chatHistory', JSON.stringify(messages));
+      } catch (error) {
+        console.error("Gagal menyimpan riwayat obrolan:", error);
+      }
+    }
+  }, [messages]);
 
   const scrollToBottom = () => {
     if (scrollAreaRef.current) {
@@ -68,6 +87,15 @@ export function ChatInterface() {
     setInput('');
     await handleQuery(trimmedInput);
   };
+
+  const handleClearChat = () => {
+    setMessages([initialMessage]);
+    try {
+      localStorage.removeItem('chatHistory');
+    } catch (error) {
+      console.error("Gagal menghapus riwayat obrolan:", error);
+    }
+  };
   
   return (
     <div className="relative flex flex-col h-full">
@@ -104,20 +132,33 @@ export function ChatInterface() {
               </div>
             </div>
         )}
-        <form onSubmit={handleSubmit} className="flex items-center gap-2">
-          <Input
-            type="text"
-            placeholder="Tanya tentang berita, budaya, sejarah Indonesia..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            disabled={isLoading}
-            className="flex-1"
-            autoFocus
-          />
-          <Button type="submit" size="icon" disabled={isLoading || !input.trim()} aria-label="Send message">
-            <ArrowUp className="w-5 h-5" />
-          </Button>
-        </form>
+        <div className="flex items-center gap-2">
+          <form onSubmit={handleSubmit} className="flex items-center flex-1 gap-2">
+            <Input
+              type="text"
+              placeholder="Tanya tentang berita, budaya, sejarah Indonesia..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              disabled={isLoading}
+              className="flex-1"
+              autoFocus
+            />
+            <Button type="submit" size="icon" disabled={isLoading || !input.trim()} aria-label="Send message">
+              <ArrowUp className="w-5 h-5" />
+            </Button>
+          </form>
+          {messages.length > 1 && (
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={handleClearChat}
+              disabled={isLoading}
+              aria-label="Hapus obrolan"
+            >
+              <Trash2 className="w-5 h-5" />
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );
