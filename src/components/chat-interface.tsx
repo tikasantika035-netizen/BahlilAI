@@ -1,0 +1,124 @@
+'use client';
+
+import { getAiResponse } from '@/app/actions';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { ArrowUp, Loader2, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChatMessage, type Message } from './chat-message';
+import { cn } from '@/lib/utils';
+import { Logo } from './icons';
+
+const exampleQueries = [
+  'What are the latest developments in Indonesian politics?',
+  'Tell me a fact about Borobudur temple.',
+  'Summarize the news on Indonesia\'s new capital city.',
+  'What is Rendang?',
+];
+
+export function ChatInterface() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMessages([
+      {
+        role: 'assistant',
+        content: "Halo! I'm Bahlih AI. How can I help you learn about Indonesia today?",
+      },
+    ]);
+  }, []);
+
+  const scrollToBottom = () => {
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            setTimeout(() => {
+              viewport.scrollTop = viewport.scrollHeight;
+            }, 0);
+        }
+    }
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isLoading]);
+  
+  const handleQuery = async (query: string) => {
+    if (isLoading) return;
+
+    const userMessage: Message = { role: 'user', content: query };
+    setMessages((prev) => [...prev, userMessage]);
+    setIsLoading(true);
+
+    const aiResponse = await getAiResponse(userMessage.content);
+    
+    setMessages((prev) => [...prev, { role: 'assistant', ...aiResponse }]);
+    setIsLoading(false);
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmedInput = input.trim();
+    if (!trimmedInput) return;
+    
+    setInput('');
+    await handleQuery(trimmedInput);
+  };
+  
+  return (
+    <div className="relative flex flex-col h-full">
+      <ScrollArea className="flex-1" ref={scrollAreaRef}>
+        <div className="p-4 space-y-6 sm:p-6">
+          {messages.map((message, index) => (
+            <ChatMessage key={index} message={message} />
+          ))}
+          {isLoading && (
+            <ChatMessage message={{ role: 'assistant', content: '...' }} isLoading={true} />
+          )}
+        </div>
+      </ScrollArea>
+      
+      <div className="p-4 border-t bg-background">
+        {messages.length <= 1 && !isLoading && (
+            <div className="mb-4">
+              <div className="flex items-center gap-2 mb-3 text-sm font-medium text-muted-foreground">
+                <Sparkles className="w-4 h-4 text-accent" />
+                <span>Or try one of these</span>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {exampleQueries.map((query) => (
+                    <Button 
+                      key={query} 
+                      variant="outline" 
+                      size="sm"
+                      className="justify-start h-auto text-left whitespace-normal text-muted-foreground hover:text-foreground"
+                      onClick={() => handleQuery(query)}
+                    >
+                      {query}
+                    </Button>
+                ))}
+              </div>
+            </div>
+        )}
+        <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          <Input
+            type="text"
+            placeholder="Ask about Indonesian news, culture, history..."
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            disabled={isLoading}
+            className="flex-1"
+            autoFocus
+          />
+          <Button type="submit" size="icon" disabled={isLoading || !input.trim()} aria-label="Send message">
+            <ArrowUp className="w-5 h-5" />
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+}

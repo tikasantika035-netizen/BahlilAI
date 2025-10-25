@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "borobudur-temple",
+      "description": "Sunrise at Borobudur Temple in Magelang, Central Java, Indonesia.",
+      "imageUrl": "https://images.unsplash.com/photo-1704419295795-b03abf6eb0ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZW1wbGUlMjBzdW5yaXNlfGVufDB8fHx8MTc2MTI4MzYyMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple sunrise"
+    },
+    {
+      "id": "raja-ampat",
+      "description": "Scenic view of the islands in Raja Ampat, West Papua, Indonesia.",
+      "imageUrl": "https://images.unsplash.com/photo-1633176072443-02ff17093dcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpc2xhbmRzJTIwb2NlYW58ZW58MHx8fHwxNzYxMzgxODI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "islands ocean"
+    },
+    {
+      "id": "komodo-dragon",
+      "description": "A Komodo dragon on Komodo Island, Indonesia.",
+      "imageUrl": "https://images.unsplash.com/photo-1648014330627-6e891ec435d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsaXphcmQlMjBuYXR1cmV8ZW58MHx8fHwxNzYxMzgxODI0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lizard nature"
+    },
+    {
+      "id": "bali-rice-fields",
+      "description": "Tegallalang rice terraces in Bali, Indonesia.",
+      "imageUrl": "https://images.unsplash.com/photo-1596622897385-0086202d383d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyaWNlJTIwZmllbGRzfGVufDB8fHx8MTc2MTM4MTgyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice fields"
+    }
+  ]
 }
